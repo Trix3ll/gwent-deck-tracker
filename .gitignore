@@ -6,5 +6,7 @@ decks.previous.json
 decks.new.json
 # Gwent's artwork: the app works without it
 leaders/
+my-icon.png
+001040.png
 # only used while building the app
 unitytex.py

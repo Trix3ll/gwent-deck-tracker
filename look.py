@@ -5,6 +5,7 @@ from PySide6.QtGui import QColor, QFont, QIcon, QLinearGradient, QPainter, QPain
 from PySide6.QtWidgets import QAbstractItemView, QHBoxLayout, QLabel, QPushButton, QStyle, QStyledItemDelegate, QTreeWidget, QTreeWidgetItem, QWidget
 
 HERE = pathlib.Path(__file__).resolve().parent
+ICON = next(f for f in (HERE / "my-icon.png", HERE / "icon.svg") if f.exists() or f.suffix == ".svg")  # your own icon, else the standard one
 APP = "gwent-deck-tracker"  # the name of the start menu entry; the desktop finds the window's icon by it
 BACK, CARD, HOVER, LINE = "#14161a", "#20242b", "#2c323c", "#3a414d"  # window, boxes on it, pointed at, borders
 TEXT, SOFT, FAINT = "#eceef1", "#9aa1ac", "#646b77"
@@ -119,7 +120,7 @@ class Window(QWidget):
 
     def bar(self, *extra):
         """The title bar: icon, name, then extra buttons, minimize, maximize and close."""
-        icon = QLabel(); icon.setPixmap(QIcon(str(HERE / "icon.svg")).pixmap(QSize(20, 20), self.devicePixelRatio()))
+        icon = QLabel(); icon.setPixmap(QIcon(str(ICON)).pixmap(QSize(20, 20), self.devicePixelRatio()))
         row = line(icon, QLabel(self.windowTitle(), objectName="bar"), None, *extra, Tool("min", self.showMinimized), Tool("max", self.swap_size), Tool("close", self.close))
         row.setContentsMargins(4, 0, 0, 4); row.setSpacing(6)
         return row

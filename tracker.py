@@ -68,7 +68,7 @@ class Tracker(look.Window):
         self.search = more.addAction("Search these cards online", self.open_search)
         more.addSeparator()
         self.renew = more.addAction("Update deck list", self.download)
-        self.more = QPushButton("More", objectName="quiet"); self.more.setMenu(more)
+        self.more = QPushButton("More", objectName="quiet", clicked=self.open_more); self.menu = more
         self.net = QNetworkAccessManager(self)
 
         head = lambda text: QLabel(text, objectName="head")
@@ -238,6 +238,10 @@ class Tracker(look.Window):
     def open_leaders(self):
         self.leaders.popup(self.header.mapToGlobal(self.header.rect().bottomLeft()))
 
+    def open_more(self):
+        left, down = (self.more.width() - self.menu.sizeHint().width()) // 2, self.more.height() + 4  # centred under the button
+        self.menu.popup(self.more.mapToGlobal(look.QPointF(left, down)).toPoint())
+
     def open_add(self):
         self.add.setVisible(self.add.isHidden()); self.adding.setText("+ Add card" if self.add.isHidden() else "Close")
         self.add.setFocus()
@@ -383,7 +387,7 @@ class Tracker(look.Window):
 if __name__ == "__main__":
     app = QApplication(sys.argv)
     app.setDesktopFileName(look.APP)  # Wayland finds the window's icon and name through the start menu entry
-    app.setWindowIcon(QIcon(str(HERE / "icon.svg")))
+    app.setWindowIcon(QIcon(str(look.ICON)))
     w = Tracker(sys.argv[2] if sys.argv[1:2] == ["--selftest"] else None)
     w.show()
     sys.exit(app.exec())
