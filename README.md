@@ -26,9 +26,9 @@ Other distributions have the same parts under other package names, but have not 
 
 ## Start it
 
-Download the project, open a terminal in its folder and run:
-
 ```bash
+git clone https://github.com/Trix3ll/gwent-deck-tracker.git
+cd gwent-deck-tracker
 python3 tracker.py
 ```
 
@@ -51,6 +51,7 @@ the tracker only knows cards that are in the list.
 
 `python3 tests.py` checks the window and the counting. The picture tests are skipped, because the screenshots they need are not included.
 
-## Credits
+## Licence and credits
 
-Deck data by [el8ted](https://github.com/el8ted/gwentdecksearch). See [NOTICE.md](NOTICE.md) for this and the notes about Gwent.
+The code is under the [MIT licence](LICENSE). The deck list is not: it is by [el8ted](https://github.com/el8ted/gwentdecksearch)
+and for non-commercial use only. See [NOTICE.md](NOTICE.md) for this and the notes about Gwent.
